@@ -1,562 +1,707 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AnshuRajhans - Class XII Music PDF</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Vitcoore PDF Library — Premium Notes for Class XI & XII</title>
+
+    <!-- PWA primary meta -->
+    <meta name="theme-color" content="#0B0B0F" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
     
-    <!-- Google Fonts for clean typography -->
+    <!-- Google Fonts: Kavoon & Poppins -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;700;800&display=swap" rel="stylesheet">
-    
-    <!-- SweetAlert2 CSS & JS -->
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-    
-    <!-- PDF.js library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Kavoon&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CDNs -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', '-apple-system', 'sans-serif'],
+                        display: ['Kavoon', 'serif'],
+                    },
+                    colors: {
+                        premium: {
+                            accentBlue: '#007AFF',
+                            darkBg: '#0B0B0F',
+                            darkCard: '#13131A',
+                            lightBg: '#F4F4F6',
+                            lightCard: '#FFFFFF',
+                            textDark: '#FFFFFF',
+                            textLight: '#1C1C1E'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
 
     <style>
-        :root {
-            --bg-color: #0a0a0a;
-            --container-bg: #121212;
-            --border-color: #262626;
-            --text-primary: #ffffff;
-            --text-secondary: #8e8e93;
-            --accent-color: #ffffff;
-            --accent-text: #000000;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
-
+        /* Base Styling & Theme Variables */
         body {
-            background-color: var(--bg-color);
-            color: var(--text-primary);
-            min-height: 100vh;
+            background-color: #F4F4F6;
+            color: #1C1C1E;
+            transition: background-color 0.4s ease, color 0.4s ease;
+            background-image: radial-gradient(rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .dark body {
+            background-color: #0B0B0F;
+            color: #FFFFFF;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+        }
+
+        /* Glassmorphism Navigation bar */
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 0.5px solid rgba(0, 0, 0, 0.08);
+        }
+        .dark .glass-nav {
+            background: rgba(11, 11, 15, 0.8);
+            border-bottom: 0.5px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* Sliding Capsule Switcher */
+        .segment-control {
             display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-        }
-
-        /* Header Style */
-        header {
-            border-bottom: 1px solid var(--border-color);
-            padding: 1.5rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background-color: rgba(10, 10, 10, 0.8);
-            backdrop-filter: blur(10px);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-
-        .logo {
-            font-size: 1.4rem;
-            font-weight: 800;
-            letter-spacing: -1px;
-            color: var(--text-primary);
-            text-transform: uppercase;
-        }
-
-        .insta-link {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            border: 1px solid var(--border-color);
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            transition: all 0.2s ease;
-        }
-
-        .insta-link:hover {
-            color: var(--text-primary);
-            border-color: var(--text-primary);
-            background-color: rgba(255, 255, 255, 0.05);
-        }
-
-        /* Main Section */
-        main {
-            flex-grow: 1;
-            max-width: 900px;
-            width: 100%;
-            margin: 2.5rem auto;
-            padding: 0 1.5rem;
-        }
-
-        .hero-section {
-            text-align: center;
-            margin-bottom: 2.5rem;
-        }
-
-        .hero-section h1 {
-            font-size: 2.2rem;
-            font-weight: 700;
-            margin-bottom: 0.5rem;
-            letter-spacing: -0.5px;
-        }
-
-        .hero-section p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            margin-bottom: 1.5rem;
-        }
-
-        /* Download Button Flat Styling */
-        .btn-download {
-            background-color: var(--accent-color);
-            color: var(--accent-text);
-            border: none;
-            padding: 0.8rem 2rem;
-            font-weight: 700;
-            font-size: 1rem;
-            border-radius: 4px;
-            cursor: pointer;
-            transition: transform 0.1s ease, opacity 0.2s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .btn-download:hover {
-            opacity: 0.9;
-        }
-
-        .btn-download:active {
-            transform: scale(0.98);
-        }
-
-        /* PDF Viewer Frame */
-        .pdf-wrapper {
-            background-color: var(--container-bg);
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            overflow: hidden;
-            margin-top: 1.5rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            display: flex;
-            flex-direction: column;
-            transition: all 0.3s ease;
-        }
-
-        /* Fullscreen Mode Styles */
-        .pdf-wrapper:fullscreen {
-            width: 100vw;
-            height: 100vh;
-            background-color: #000000;
-            border-radius: 0;
-            border: none;
-        }
-
-        .pdf-wrapper:fullscreen .pdf-canvas-container {
-            flex-grow: 1;
-            height: calc(100vh - 60px); /* Control bar spacing */
-            overflow-y: auto;
-            padding: 20px;
-        }
-
-        /* Custom PDF controls bar */
-        .pdf-controls {
-            background-color: #181818;
-            border-bottom: 1px solid var(--border-color);
-            padding: 0.8rem 1.5rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .pdf-controls .nav-buttons {
-            display: flex;
-            gap: 8px;
-        }
-
-        .control-btn {
-            background-color: transparent;
-            border: 1px solid var(--border-color);
-            color: var(--text-primary);
-            padding: 0.4rem 0.8rem;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 0.85rem;
-            transition: all 0.2s ease;
-        }
-
-        .control-btn:hover {
-            border-color: var(--text-primary);
-            background-color: rgba(255, 255, 255, 0.05);
-        }
-
-        .control-btn:disabled {
-            opacity: 0.3;
-            cursor: not-allowed;
-            border-color: var(--border-color);
-        }
-
-        /* Fullscreen Button specifics */
-        #fullscreen-btn {
-            background-color: rgba(255, 255, 255, 0.1);
-            border-color: var(--text-primary);
-        }
-
-        #fullscreen-btn:hover {
-            background-color: var(--text-primary);
-            color: var(--accent-text);
-        }
-
-        .page-info {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-        }
-
-        /* Canvas Display Area */
-        .pdf-canvas-container {
-            width: 100%;
-            display: flex;
-            justify-content: center;
-            background-color: #1a1a1a;
-            padding: 20px 10px;
-            overflow-x: auto;
-            min-height: 450px;
+            background: rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 99px;
+            padding: 4px;
             position: relative;
-            cursor: zoom-in; /* Tap to full screen indicator */
+        }
+        .dark .segment-control {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
 
-        .pdf-wrapper:fullscreen .pdf-canvas-container {
-            cursor: default;
-        }
-
-        #pdf-canvas {
-            display: block;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.6);
-            max-width: 100%;
-        }
-
-        /* Loading Spinner */
-        .loading-placeholder {
+        .segment-slider {
             position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            text-align: center;
-            color: var(--text-secondary);
+            top: 4px;
+            bottom: 4px;
+            width: calc(50% - 4px);
+            background: #007AFF;
+            border-radius: 99px;
+            box-shadow: 0 4px 15px rgba(0, 122, 255, 0.3);
+            transition: transform 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
         }
 
-        .spinner {
-            border: 3px solid rgba(255, 255, 255, 0.1);
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border-left-color: var(--text-primary);
-            animation: spin 1s linear infinite;
-            margin: 0 auto 15px auto;
+        /* Bento Grid Card */
+        .bento-card {
+            background-color: #FFFFFF;
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 24px;
+            transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+        }
+        .dark .bento-card {
+            background-color: #13131A;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .bento-card:hover {
+            border-color: rgba(0, 122, 255, 0.35);
+            box-shadow: 0 12px 30px rgba(0, 122, 255, 0.06);
+            transform: translateY(-2px);
         }
 
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
+        /* Hide horizontal scrollbar inside Filters */
+        .hide-scroll {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
         }
-
-        /* Custom SweetAlert Style */
-        .swal2-popup.swal-dark-flat {
-            background: #121212 !important;
-            border: 1px solid #262626 !important;
-            border-radius: 6px !important;
-            color: #ffffff !important;
-        }
-
-        .swal2-title {
-            color: #ffffff !important;
-            font-family: 'Plus Jakarta Sans', sans-serif !important;
-        }
-
-        .swal-dark-flat .swal2-input {
-            background-color: #1a1a1a !important;
-            border: 1px solid #262626 !important;
-            color: #ffffff !important;
-            border-radius: 4px !important;
-            box-shadow: none !important;
-        }
-
-        .swal-dark-flat .swal2-input:focus {
-            border-color: #ffffff !important;
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 2rem;
-            border-top: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 600px) {
-            header {
-                padding: 1rem;
-            }
-            .hero-section h1 {
-                font-size: 1.8rem;
-            }
-            .pdf-controls {
-                justify-content: center;
-            }
+        .hide-scroll::-webkit-scrollbar {
+            display: none;
         }
     </style>
 </head>
-<body>
+<body class="font-sans antialiased selection:bg-premium-accentBlue selection:text-white">
 
-    <!-- Header Section -->
-    <header>
-        <div class="logo">AnshuRajhans</div>
-        <a href="https://instagram.com/anshurajhans" target="_blank" class="insta-link">@anshurajhans</a>
+    <!-- Sticky Glassmorphism Header -->
+    <header class="sticky top-0 z-50 w-full glass-nav transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#" class="flex items-center gap-2.5 group">
+                <div class="relative flex h-9 w-9 items-center justify-center rounded-xl bg-premium-accentBlue text-white shadow-[0_0_15px_rgba(0,122,255,0.3)] transition-transform group-hover:scale-105">
+                    <i data-lucide="folder-git" class="w-5 h-5 font-bold"></i>
+                </div>
+                <span class="font-display text-2xl font-bold tracking-tight">Vitcoore<span class="text-premium-accentBlue">.pdf</span></span>
+            </a>
+
+            <!-- Navigation Links (PC Only) -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#available-now" class="text-sm font-semibold opacity-80 hover:opacity-100 transition-opacity">Available Now</a>
+                <a href="#library" class="text-sm font-semibold opacity-80 hover:opacity-100 transition-opacity">PDF Library</a>
+                <a href="mailto:vitcoore@gmail.com" class="text-sm font-semibold opacity-60 hover:opacity-100 transition-opacity">Contact Developer</a>
+            </nav>
+
+            <!-- Theme Toggle Button -->
+            <div class="flex items-center gap-3">
+                <button id="themeToggle" class="p-2.5 rounded-xl bg-black/5 border border-black/10 dark:bg-white/5 dark:border-white/10 hover:scale-105 active:scale-95 transition-all">
+                    <i data-lucide="sun" class="w-5 h-5 hidden dark:block text-premium-accentBlue"></i>
+                    <i data-lucide="moon" class="w-5 h-5 block dark:hidden text-zinc-800"></i>
+                </button>
+            </div>
+        </div>
     </header>
 
-    <!-- Main Container -->
-    <main>
-        <div class="hero-section">
-            <h1>Class XII Music Complete Notes</h1>
-            <p>सत्र के लिए संगीत का पूरा सिलेबस यहाँ से सीधे पढ़ें और सुरक्षित डाउनलोड करें.</p>
-            <button class="btn-download" onclick="handleDownloadRequest()">
-                Download Complete PDF
-            </button>
-        </div>
+    <!-- Main Workspace -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-32">
 
-        <!-- Custom PDF Viewer Frame -->
-        <div class="pdf-wrapper" id="pdf-wrapper-elem">
-            <div class="pdf-controls">
-                <div class="nav-buttons">
-                    <button id="prev-btn" class="control-btn" onclick="onPrevPage()">Previous</button>
-                    <button id="next-btn" class="control-btn" onclick="onNextPage()">Next</button>
+        <!-- Hero Section -->
+        <section class="py-12 md:py-20 text-center max-w-3xl mx-auto space-y-6">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/5 border border-black/5 dark:bg-white/5 dark:border-white/10 text-xs font-semibold text-premium-accentBlue">
+                <span class="flex h-2.5 w-2.5 rounded-full bg-premium-accentBlue animate-pulse"></span>
+                Clean & Board Exam Ready Materials
+            </div>
+            <h1 class="font-display text-5xl sm:text-7xl font-extrabold tracking-tight leading-[1.1]">
+                Premium Notes for <br class="hidden sm:inline" /> Class XI & XII
+            </h1>
+            <p class="text-lg sm:text-xl opacity-70 max-w-xl mx-auto font-medium leading-relaxed">
+                Study smarter with highly-organized files. Completely free of clutter and distracting popups.
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
+                <a href="#library" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-premium-accentBlue text-white font-bold text-base hover:opacity-90 active:scale-98 transition-all shadow-[0_4px_20px_rgba(0,122,255,0.25)] flex items-center justify-center gap-2">
+                    Browse Library <i data-lucide="arrow-down" class="w-5 h-5"></i>
+                </a>
+                <a href="mailto:vitcoore@gmail.com" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-black/5 border border-black/10 dark:bg-white/5 dark:border-white/10 font-bold text-base hover:bg-black/10 dark:hover:bg-white/10 transition-all flex items-center justify-center gap-2">
+                    Request custom files
+                </a>
+            </div>
+        </section>
+
+        <!-- Dynamic Featured / Available Now Section -->
+        <section id="available-now" class="scroll-mt-24 mb-14">
+            <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-emerald-500/5 to-transparent border border-emerald-500/10 dark:border-emerald-500/15">
+                <div class="flex items-center justify-between mb-6">
+                    <div class="flex items-center gap-2.5">
+                        <span class="relative flex h-3 w-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                        <h2 class="text-lg sm:text-xl font-bold tracking-tight">Available Now (Free Materials)</h2>
+                    </div>
+                    <span class="text-xs font-bold opacity-50 uppercase tracking-widest hidden sm:inline">Free Access</span>
                 </div>
-                <div class="page-info">
-                    Page <span id="page-num">0</span> of <span id="page-count">0</span>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <!-- Featured File 1: Tabla & Pakhawaj (Free) -->
+                    <div class="relative overflow-hidden rounded-2xl bg-white dark:bg-[#13131A] p-5 sm:p-6 border border-zinc-200 dark:border-white/5 shadow-sm hover:border-emerald-500/30 transition-all flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-500 border border-emerald-500/15">
+                                    Free PDF
+                                </span>
+                                <span class="text-xs font-bold opacity-50">1.16 MB</span>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-premium-accentBlue">Class XII • Music (Arts)</p>
+                                <h3 class="text-lg font-bold text-zinc-900 dark:text-white mt-1">Tabla & Pakhawaj Notes</h3>
+                                <p class="text-xs opacity-60 mt-1.5 font-medium leading-relaxed">Complete premium compilation covering core concepts, exam patterns, and practical diagrams.</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-white/5 flex gap-2">
+                            <button onclick="openPreviewModal('Tabla & Pakhawaj Notes', '1music-xii.pdf')" class="flex-1 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/5 text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Preview Notes
+                            </button>
+                            <a href="1music-xii.pdf" download class="p-2.5 rounded-xl bg-premium-accentBlue text-white hover:scale-105 active:scale-95 transition-all flex items-center justify-center shadow" title="Instant Download">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Featured File 2: IT Chapter 1 (Free) -->
+                    <div class="relative overflow-hidden rounded-2xl bg-white dark:bg-[#13131A] p-5 sm:p-6 border border-zinc-200 dark:border-white/5 shadow-sm hover:border-emerald-500/30 transition-all flex flex-col justify-between">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="px-2.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider bg-emerald-500/10 text-emerald-500 border border-emerald-500/15">
+                                    Free PDF
+                                </span>
+                                <span class="text-xs font-bold opacity-50">3.8 MB</span>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold uppercase tracking-wider text-premium-accentBlue">Class XII • Informatics Technology</p>
+                                <h3 class="text-lg font-bold text-zinc-900 dark:text-white mt-1">Informatics Technology Chapter 1</h3>
+                                <p class="text-xs opacity-60 mt-1.5 font-medium leading-relaxed">Exhaustive Class XII high-yield chapter-wise notes tailored to board level formats.</p>
+                            </div>
+                        </div>
+                        <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-white/5 flex gap-2">
+                            <button onclick="openPreviewModal('Informatics Technology Chapter 1', 'Its-ch1-xii.pdf')" class="flex-1 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/5 text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                                <i data-lucide="eye" class="w-3.5 h-3.5"></i> Preview Notes
+                            </button>
+                            <a href="Its-ch1-xii.pdf" download class="p-2.5 rounded-xl bg-premium-accentBlue text-white hover:scale-105 active:scale-95 transition-all flex items-center justify-center shadow" title="Instant Download">
+                                <i data-lucide="download" class="w-4 h-4"></i>
+                            </a>
+                        </div>
+                    </div>
                 </div>
-                <div style="display: flex; gap: 8px;">
-                    <button id="fullscreen-btn" class="control-btn" onclick="toggleFullscreen()">Fullscreen</button>
+            </div>
+        </section>
+
+        <!-- Library Filter & Search Dashboard Container -->
+        <section id="library" class="scroll-mt-24 space-y-8">
+            
+            <!-- Dashboard Controls Wrapper -->
+            <div class="p-5 sm:p-7 rounded-3xl bg-white border border-black/10 dark:bg-[#13131A] dark:border-white/5 space-y-6 shadow-sm">
+                
+                <!-- Line 1: Class switcher + Search (PC side-by-side) -->
+                <div class="flex flex-col md:flex-row gap-4 justify-between items-center">
+                    
+                    <!-- Class Switcher Tab Capsule -->
+                    <div class="relative segment-control w-full sm:w-80">
+                        <div id="segmentSlider" class="segment-slider"></div>
+                        <button onclick="changeClass('XI', 0)" class="relative z-10 flex-1 text-center py-2.5 text-xs font-bold tracking-wider transition-colors duration-300 text-white" id="btn-XI">
+                            CLASS XI
+                        </button>
+                        <button onclick="changeClass('XII', 1)" class="relative z-10 flex-1 text-center py-2.5 text-xs font-bold tracking-wider transition-colors duration-300 opacity-60 dark:text-white text-zinc-800" id="btn-XII">
+                            CLASS XII
+                        </button>
+                    </div>
+
+                    <!-- Search Input Box -->
+                    <div class="relative w-full md:w-96">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-4 text-zinc-500 pointer-events-none">
+                            <i data-lucide="search" class="w-5 h-5"></i>
+                        </span>
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="Search books, subjects, chapters..." class="w-full pl-11 pr-10 py-3 rounded-2xl bg-black/5 border border-black/5 dark:bg-white/5 dark:border-white/5 text-sm font-semibold focus:outline-none focus:border-premium-accentBlue focus:bg-white dark:focus:bg-[#13131A] transition-all">
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute inset-y-0 right-0 flex items-center pr-3.5 text-zinc-500 hover:text-black dark:hover:text-white">
+                            <i data-lucide="x" class="w-4.5 h-4.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Line 2: Multi-row horizontal Filter Pills -->
+                <div class="space-y-4">
+                    <!-- Stream filters -->
+                    <div class="flex items-center gap-3 overflow-x-auto hide-scroll pb-1">
+                        <span class="text-xs font-bold uppercase tracking-widest opacity-40 shrink-0">Stream:</span>
+                        <div class="flex gap-2 shrink-0" id="streamFilters">
+                            <!-- Injected dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Access types & Sorting -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-between items-start sm:items-center pt-4 border-t border-black/5 dark:border-white/5">
+                        <div class="flex items-center gap-3 overflow-x-auto hide-scroll w-full sm:w-auto">
+                            <span class="text-xs font-bold uppercase tracking-widest opacity-40 shrink-0">Access:</span>
+                            <div class="flex gap-2 shrink-0" id="typeFilters">
+                                <!-- Injected dynamically -->
+                            </div>
+                        </div>
+
+                        <!-- Dropdown sorter -->
+                        <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                            <span class="text-xs font-bold uppercase tracking-widest opacity-40">Sort:</span>
+                            <select id="sortSelect" onchange="handleSort(this.value)" class="text-xs font-bold px-3 py-2 rounded-xl bg-black/5 dark:bg-white/5 border border-transparent dark:border-white/5 focus:outline-none focus:border-premium-accentBlue cursor-pointer transition-all">
+                                <option value="A-Z">A-Z (Alphabetical)</option>
+                                <option value="Z-A">Z-A (Alphabetical)</option>
+                                <option value="Subject">By Subject</option>
+                            </select>
+                        </div>
+                    </div>
                 </div>
             </div>
 
-            <!-- PDF Container (Clicking triggers Fullscreen) -->
-            <div class="pdf-canvas-container" id="canvas-container" onclick="triggerTapFullscreen()">
-                <div id="pdf-loading" class="loading-placeholder">
-                    <div class="spinner"></div>
-                    <p>Loading document reader...</p>
-                </div>
-                <canvas id="pdf-canvas"></canvas>
+            <!-- Bento Grid View (Perfect for PC and Mobile) -->
+            <div id="pdfGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Bento dynamic cards go here -->
             </div>
-        </div>
+
+            <!-- Empty Screen View -->
+            <div id="emptyState" class="hidden py-24 text-center">
+                <div class="max-w-md mx-auto space-y-4">
+                    <div class="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-black/5 border border-black/5 dark:bg-white/5 dark:border-white/10">
+                        <i data-lucide="search-code" class="w-6 h-6 text-zinc-500"></i>
+                    </div>
+                    <h3 class="text-xl font-bold">No study material found</h3>
+                    <p class="text-sm opacity-50 font-medium">We couldn't find matches. Try changing the keywords, class, or active filter stream.</p>
+                    <button onclick="resetFilters()" class="text-sm font-bold text-premium-accentBlue hover:underline">Reset Filters</button>
+                </div>
+            </div>
+
+        </section>
     </main>
 
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2026 AnshuRajhans. All rights reserved.</p>
+    <!-- Custom Premium Block Modal Popup -->
+    <div id="premiumModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-md rounded-3xl bg-white border border-zinc-200 dark:bg-[#13131A] dark:border-white/10 p-6 shadow-2xl transform scale-95 transition-transform duration-300 text-zinc-900 dark:text-white">
+            <!-- Modal top color strip -->
+            <div class="absolute inset-x-0 top-0 h-1.5 bg-gradient-to-r from-premium-accentBlue to-blue-600 rounded-t-3xl"></div>
+            
+            <button onclick="closePremiumModal()" class="absolute top-4 right-4 text-zinc-400 hover:text-zinc-900 dark:hover:text-white transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="space-y-5 text-center pt-2">
+                <div class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-500/10 text-premium-accentBlue">
+                    <i data-lucide="shield-check" class="w-7 h-7"></i>
+                </div>
+                
+                <div class="space-y-2">
+                    <h3 class="font-display text-2xl font-bold">Premium Material Required</h3>
+                    <p class="text-sm opacity-60 max-w-xs mx-auto leading-relaxed font-medium">
+                        To unlock full instant access to this verified board-level file, contact our administration line.
+                    </p>
+                </div>
+
+                <div class="p-3.5 bg-zinc-100 dark:bg-white/5 rounded-2xl text-left border border-zinc-200 dark:border-white/5">
+                    <span class="text-[9px] font-bold uppercase tracking-wider opacity-50">Item Requested</span>
+                    <p id="modalPdfTitle" class="text-base font-bold truncate">Document Name</p>
+                </div>
+
+                <div class="flex gap-3 pt-2">
+                    <button onclick="closePremiumModal()" class="flex-1 py-3 rounded-2xl border border-zinc-200 hover:bg-zinc-100 dark:border-white/10 dark:hover:bg-white/5 text-xs font-bold transition-all">Cancel</button>
+                    <a id="modalMailLink" href="#" class="flex-1 py-3 rounded-2xl bg-premium-accentBlue text-white text-xs font-bold hover:opacity-90 active:scale-98 transition-all flex items-center justify-center gap-1.5 shadow-md">
+                        <i data-lucide="mail" class="w-4 h-4"></i> Contact Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Free Document Viewer Preview Modal -->
+    <div id="previewModal" class="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/70 backdrop-blur-md hidden opacity-0 transition-opacity duration-300">
+        <div class="relative w-full max-w-5xl h-[85vh] rounded-3xl bg-white border border-zinc-200 dark:bg-[#13131A] dark:border-white/10 flex flex-col shadow-2xl transform scale-95 transition-transform duration-300 text-zinc-900 dark:text-white">
+            <!-- Modal Header -->
+            <div class="flex items-center justify-between p-4 border-b border-zinc-200 dark:border-white/5">
+                <div class="flex items-center gap-3">
+                    <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-500/10 text-premium-accentBlue">
+                        <i data-lucide="file-text" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h4 id="previewPdfTitle" class="text-sm font-bold truncate max-w-[200px] sm:max-w-md">Document Name</h4>
+                        <p class="text-[9px] font-bold uppercase tracking-wider opacity-50">Free Preview Workspace</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <a id="previewDownloadBtn" href="#" download class="p-2.5 rounded-xl bg-premium-accentBlue text-white" title="Download Material">
+                        <i data-lucide="download" class="w-5 h-5"></i>
+                    </a>
+                    <button onclick="closePreviewModal()" class="p-2.5 rounded-xl border border-zinc-200 hover:bg-zinc-100 dark:border-white/10 dark:hover:bg-white/5 transition-all">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- PDF Viewer Body Frame -->
+            <div class="flex-1 bg-zinc-100 dark:bg-black/40 p-2 overflow-hidden">
+                <iframe id="previewIFrame" src="" class="w-full h-full rounded-2xl bg-white border-0 shadow-inner" type="application/pdf"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-black/5 dark:border-white/5 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center gap-2">
+                <div class="flex h-6 w-6 items-center justify-center rounded-md bg-premium-accentBlue text-white text-xs font-bold">V</div>
+                <span class="font-display text-lg font-bold tracking-tight">Vitcoore<span class="opacity-60">.pdf</span></span>
+            </div>
+            <p class="text-xs opacity-50 font-medium">
+                Copyright © 2026 @anshurajhans. Clean Architecture System.
+            </p>
+            <div class="flex gap-3">
+                <a href="mailto:vitcoore@gmail.com" class="p-2 rounded-lg border border-black/10 dark:border-white/10 text-zinc-500 hover:text-zinc-800 dark:hover:text-white transition-all">
+                    <i data-lucide="mail" class="w-4.5 h-4.5"></i>
+                </a>
+            </div>
+        </div>
     </footer>
 
-    <!-- JavaScript to Handle Crisp PDF Rendering, Fullscreen & Emails -->
+    <!-- Logic Engine -->
     <script>
-        // PDF.js global configuration
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.4.120/pdf.worker.min.js';
+        // Configurable JSON Array Storage (Prefixes removed to load locally/flat-structured)
+        const pdfs = [
+            // XI Arts
+            { title: "Music Practical Files Guide 1", file: "1music-xi.pdf", class: "XI", stream: "Arts", subject: "Music", type: "free", size: "2.1 MB", bentoSpan: true },
+            { title: "Music Fundamental Chapter 2", file: "2music-xi.pdf", class: "XI", stream: "Arts", subject: "Music", type: "free", size: "1.4 MB" },
+            { title: "Sanskrit Elective Board Notes", file: "1sanskrit-xi.pdf", class: "XI", stream: "Arts", subject: "Sanskrit", type: "free", size: "1.8 MB" },
+            { title: "History Chapters High-Yield Guide", file: "1history-xi.pdf", class: "XI", stream: "Arts", subject: "History", type: "premium", size: "6.2 MB", bentoSpan: true },
+            { title: "Informatics Technology Notes", file: "1its-xi.pdf", class: "XI", stream: "Arts", subject: "Informatics Technology", type: "free", size: "3.5 MB" },
+            { title: "IT Detailed Syllabus Review", file: "2its-xi.pdf", class: "XI", stream: "Arts", subject: "Informatics Technology", type: "free", size: "2.9 MB" },
 
-        const pdfUrl = 'music.pdf'; // Path to local PDF
-        let pdfDoc = null;
-        let pageNum = 1;
-        let pageRendering = false;
-        let pageNumPending = null;
-        let canvas = document.getElementById('pdf-canvas');
-        let ctx = canvas.getContext('2d');
+            // XII Arts
+            { title: "Sanskrit Board Exam Papers", file: "1sanskrit-xii.pdf", class: "XII", stream: "Arts", subject: "Sanskrit", type: "free", size: "2.5 MB" },
+            { title: "Tabla & Pakhawaj Notes", file: "1music-xii.pdf", class: "XII", stream: "Arts", subject: "Music", type: "free", size: "1.16 MB" },
+            { title: "Music Core Board Prep Pack 2", file: "2music-xii.pdf", class: "XII", stream: "Arts", subject: "Music", type: "premium", size: "5.1 MB", bentoSpan: true },
+            { title: "Music Final Revision Sheet 3", file: "3music-xii.pdf", class: "XII", stream: "Arts", subject: "Music", type: "premium", size: "3.2 MB" },
+            { title: "Geography Mapping Visuals Pack", file: "1geography-xii.pdf", class: "XII", stream: "Arts", subject: "Geography", type: "free", size: "8.9 MB" },
 
-        // Load PDF Document
-        pdfjsLib.getDocument(pdfUrl).promise.then(function(pdfDoc_) {
-            pdfDoc = pdfDoc_;
-            document.getElementById('page-count').textContent = pdfDoc.numPages;
-            document.getElementById('pdf-loading').style.display = 'none';
+            // Informatics Technology Chapter 1 (Updated to free status)
+            { title: "Informatics Technology Chapter 1", file: "Its-ch1-xii.pdf", class: "XII", stream: "Arts", subject: "Informatics Technology", type: "free", size: "3.8 MB", bentoSpan: true },
+
+            // Science XI & XII
+            { title: "Physics Kinematics Formula Board Notes", file: "1physics-xi.pdf", class: "XI", stream: "Science", subject: "Physics", type: "free", size: "4.1 MB" },
+            { title: "Physics Electrostatics Premium Pack", file: "1physics-xii.pdf", class: "XII", stream: "Science", subject: "Physics", type: "premium", size: "7.4 MB", bentoSpan: true },
+            { title: "Chemistry Organic Synthesis Guide", file: "1chemistry-xii.pdf", class: "XII", stream: "Science", subject: "Chemistry", type: "free", size: "3.6 MB" },
             
-            // Render first page
-            renderPage(pageNum);
-        }).catch(function(error) {
-            console.error('Error loading PDF:', error);
-            document.getElementById('pdf-loading').innerHTML = `
-                <p style="color: #ff4a4a;">Error loading PDF.<br>कृपया सुनिश्चित करें कि 'music.pdf' फ़ाइल इसी फ़ोल्डर में मौजूद है।</p>
-            `;
+            // Commerce XI & XII
+            { title: "Business Studies Complete Core Guide", file: "1bst-xi.pdf", class: "XI", stream: "Commerce", subject: "Business Studies", type: "free", size: "2.8 MB" },
+            { title: "Accountancy Board Double-Entry Notes", file: "1accounts-xii.pdf", class: "XII", stream: "Commerce", subject: "Accountancy", type: "premium", size: "5.5 MB", bentoSpan: true }
+        ];
+
+        // State System
+        let activeClass = 'XI';
+        let activeStream = 'All';
+        let activeType = 'All';
+        let activeSort = 'A-Z';
+        let activeSearch = '';
+
+        const streams = ['All', 'Arts', 'Science', 'Commerce'];
+        const types = ['All', 'Free', 'Premium'];
+
+        // Theme Switch logic using standard dark class
+        function initTheme() {
+            const saved = localStorage.getItem('v_theme') || 'dark';
+            if (saved === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', saved === 'dark' ? '#0B0B0F' : '#F2F2F7');
+        }
+
+        document.getElementById('themeToggle').addEventListener('click', () => {
+            const isDark = document.documentElement.classList.contains('dark');
+            if (isDark) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('v_theme', 'light');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#F2F2F7');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('v_theme', 'dark');
+                document.querySelector('meta[name="theme-color"]').setAttribute('content', '#0B0B0F');
+            }
         });
 
-        // Renders crisp, sharp pages regardless of screen resolution
-        function renderPage(num) {
-            pageRendering = true;
+        // Initialize Filter Buttons
+        function initFilters() {
+            const streamBox = document.getElementById('streamFilters');
+            streamBox.innerHTML = streams.map(s => `
+                <button onclick="changeStream('${s}', this)" class="px-4.5 py-1.5 rounded-full text-xs font-bold tracking-wide border transition-all ${s === activeStream ? 'bg-premium-accentBlue text-white border-premium-accentBlue' : 'bg-black/5 dark:bg-white/5 text-zinc-500 dark:text-zinc-400 border-transparent hover:bg-black/10 dark:hover:bg-white/10'}">
+                    ${s}
+                </button>
+            `).join('');
+
+            const typeBox = document.getElementById('typeFilters');
+            typeBox.innerHTML = types.map(t => `
+                <button onclick="changeType('${t}', this)" class="px-4.5 py-1.5 rounded-full text-xs font-bold tracking-wide border transition-all ${t === activeType ? 'bg-premium-accentBlue text-white border-premium-accentBlue' : 'bg-black/5 dark:bg-white/5 text-zinc-500 dark:text-zinc-400 border-transparent hover:bg-black/10 dark:hover:bg-white/10'}">
+                    ${t}
+                </button>
+            `).join('');
+        }
+
+        // Segment Switcher (Class XI / XII)
+        function changeClass(cls, index) {
+            activeClass = cls;
+            const slider = document.getElementById('segmentSlider');
+            slider.style.transform = `translateX(${index * 100}%)`;
             
-            pdfDoc.getPage(num).then(function(page) {
-                const containerWidth = document.getElementById('canvas-container').clientWidth;
-                const unscaledViewport = page.getViewport({ scale: 1 });
-                
-                // Fit to Width calculation
-                const containerPadding = document.fullscreenElement ? 40 : 20;
-                const calculatedScale = (containerWidth - containerPadding) / unscaledViewport.width;
-                const viewport = page.getViewport({ scale: calculatedScale });
-                
-                // CRITICAL FIX: Device Pixel Ratio multiplication to eliminate blurriness
-                const outputScale = window.devicePixelRatio || 1;
-                
-                // Canvas internal buffer size scaled high for Retina displays
-                canvas.width = Math.floor(viewport.width * outputScale);
-                canvas.height = Math.floor(viewport.height * outputScale);
-                
-                // Canvas CSS styling remains normal (restricting to logical sizing)
-                canvas.style.width = Math.floor(viewport.width) + "px";
-                canvas.style.height = Math.floor(viewport.height) + "px";
+            const btnXI = document.getElementById('btn-XI');
+            const btnXII = document.getElementById('btn-XII');
+            
+            if (cls === 'XI') {
+                btnXI.classList.add('text-white'); btnXI.classList.remove('opacity-60');
+                btnXII.classList.remove('text-white'); btnXII.classList.add('opacity-60');
+            } else {
+                btnXII.classList.add('text-white'); btnXII.classList.remove('opacity-60');
+                btnXI.classList.remove('text-white'); btnXI.classList.add('opacity-60');
+            }
+            renderGridWithGsap();
+        }
 
-                // Mapping coordinates to high density pixels
-                const transform = outputScale !== 1 
-                    ? [outputScale, 0, 0, outputScale, 0, 0] 
-                    : null;
+        function changeStream(val) { activeStream = val; initFilters(); renderGridWithGsap(); }
+        function changeType(val) { activeType = val; initFilters(); renderGridWithGsap(); }
+        function handleSort(val) { activeSort = val; renderGridWithGsap(); }
+        
+        function handleSearch(val) {
+            activeSearch = val.trim().toLowerCase();
+            const btn = document.getElementById('clearSearchBtn');
+            if (activeSearch) btn.classList.remove('hidden');
+            else btn.classList.add('hidden');
+            renderGrid();
+        }
 
-                const renderContext = {
-                    canvasContext: ctx,
-                    transform: transform,
-                    viewport: viewport
-                };
-                
-                const renderTask = page.render(renderContext);
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            activeSearch = '';
+            document.getElementById('clearSearchBtn').classList.add('hidden');
+            renderGrid();
+        }
 
-                renderTask.promise.then(function() {
-                    pageRendering = false;
-                    if (pageNumPending !== null) {
-                        renderPage(pageNumPending);
-                        pageNumPending = null;
-                    }
-                });
+        function resetFilters() {
+            activeStream = 'All';
+            activeType = 'All';
+            activeSort = 'A-Z';
+            activeSearch = '';
+            clearSearch();
+            initFilters();
+            renderGridWithGsap();
+        }
+
+        // Logic for filtering
+        function getFilteredPDFs() {
+            let result = pdfs.filter(pdf => {
+                const classMatch = pdf.class === activeClass;
+                const streamMatch = activeStream === 'All' ? true : pdf.stream === activeStream;
+                const typeMatch = activeType === 'All' ? true : pdf.type === activeType.toLowerCase();
+                const searchMatch = !activeSearch ? true : (
+                    pdf.title.toLowerCase().includes(activeSearch) ||
+                    pdf.subject.toLowerCase().includes(activeSearch) ||
+                    pdf.stream.toLowerCase().includes(activeSearch)
+                );
+                return classMatch && streamMatch && typeMatch && searchMatch;
             });
 
-            // Page counter and pagination states
-            document.getElementById('page-num').textContent = num;
-            document.getElementById('prev-btn').disabled = (num <= 1);
-            document.getElementById('next-btn').disabled = (num >= pdfDoc.numPages);
+            if (activeSort === 'A-Z') result.sort((a, b) => a.title.localeCompare(b.title));
+            else if (activeSort === 'Z-A') result.sort((a, b) => b.title.localeCompare(a.title));
+            else if (activeSort === 'Subject') result.sort((a, b) => a.subject.localeCompare(b.subject));
+
+            return result;
         }
 
-        function queueRenderPage(num) {
-            if (pageRendering) {
-                pageNumPending = num;
-            } else {
-                renderPage(num);
+        // Layout Rendering
+        function renderGrid() {
+            const grid = document.getElementById('pdfGrid');
+            const empty = document.getElementById('emptyState');
+            const list = getFilteredPDFs();
+
+            if (list.length === 0) {
+                grid.classList.add('hidden');
+                empty.classList.remove('hidden');
+                return;
             }
+
+            grid.classList.remove('hidden');
+            empty.classList.add('hidden');
+
+            grid.innerHTML = list.map((pdf, idx) => {
+                const isPremium = pdf.type === 'premium';
+                const bentoColSpan = pdf.bentoSpan ? 'lg:col-span-2' : 'col-span-1';
+
+                return `
+                    <div class="bento-card relative flex flex-col justify-between p-6 overflow-hidden transition-all duration-300 ${bentoColSpan}">
+                        <!-- Top details -->
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="px-3 py-1 rounded-lg text-[10px] font-bold tracking-wider uppercase bg-black/5 dark:bg-white/5 text-zinc-600 dark:text-zinc-300">
+                                    ${pdf.stream}
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-[10.5px] opacity-55 font-bold">${pdf.size}</span>
+                                    <span class="px-2.5 py-0.5 rounded-md text-[9px] font-bold uppercase tracking-wider ${isPremium ? 'bg-blue-500/10 text-premium-accentBlue border border-blue-500/20' : 'bg-emerald-500/10 text-emerald-500 border border-emerald-500/15'}">
+                                        ${pdf.type}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-premium-accentBlue">${pdf.subject} • Class ${pdf.class}</span>
+                                <h3 class="font-sans text-[1.25rem] font-bold leading-snug tracking-tight text-zinc-900 dark:text-white">${pdf.title}</h3>
+                            </div>
+                        </div>
+
+                        <!-- Action controls (Updated path variable) -->
+                        <div class="mt-6 pt-4 border-t border-zinc-100 dark:border-white/5 flex items-center gap-3">
+                            ${isPremium ? `
+                                <button onclick="openPremiumModal('${pdf.title}', '${pdf.file}')" class="w-full py-2.5 rounded-xl bg-premium-accentBlue text-white text-xs font-bold hover:opacity-90 transition-all flex items-center justify-center gap-1.5 shadow-md">
+                                    <i data-lucide="lock" class="w-3.5 h-3.5"></i> Purchase Access
+                                </button>
+                            ` : `
+                                <button onclick="openPreviewModal('${pdf.title}', '${pdf.file}')" class="flex-1 py-2.5 rounded-xl border border-zinc-200 dark:border-white/10 hover:bg-zinc-100 dark:hover:bg-white/5 text-xs font-bold transition-all flex items-center justify-center gap-1.5">
+                                    <i data-lucide="eye" class="w-3.5 h-3.5"></i> Preview
+                                </button>
+                                <a href="${pdf.file}" download class="p-2.5 rounded-xl bg-premium-accentBlue text-white hover:scale-105 active:scale-95 transition-all flex items-center justify-center shadow" title="Instant Download">
+                                    <i data-lucide="download" class="w-4 h-4"></i>
+                                </a>
+                            `}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            lucide.createIcons();
         }
 
-        function onPrevPage() {
-            if (pageNum <= 1) return;
-            pageNum--;
-            queueRenderPage(pageNum);
+        // GSAP transition function on filters
+        function renderGridWithGsap() {
+            gsap.to("#pdfGrid", {
+                opacity: 0, y: 15, duration: 0.18, onComplete: () => {
+                    renderGrid();
+                    gsap.to("#pdfGrid", { opacity: 1, y: 0, duration: 0.35, ease: "back.out(1.2)" });
+                }
+            });
         }
 
-        function onNextPage() {
-            if (pageNum >= pdfDoc.numPages) return;
-            pageNum++;
-            queueRenderPage(pageNum);
-        }
+        // Modal Action Logic
+        function openPremiumModal(title, file) {
+            const modal = document.getElementById('premiumModal');
+            document.getElementById('modalPdfTitle').innerText = title;
 
-        // Fullscreen Controls
-        function toggleFullscreen() {
-            const container = document.getElementById('pdf-wrapper-elem');
+            const subject = encodeURIComponent("PDF Purchase Request");
+            const body = encodeURIComponent(`Hello,\n\nI want to purchase access to this premium study guide:\n\nName: ${title}\nFile: ${file}\nClass: ${activeClass}\n\nPlease share the payment details.\n\nThank you.`);
             
-            if (!document.fullscreenElement) {
-                container.requestFullscreen().catch(err => {
-                    console.error(`Error attempting to enable fullscreen: ${err.message}`);
-                });
-            } else {
-                document.exitFullscreen();
-            }
-        }
+            document.getElementById('modalMailLink').href = `mailto:vitcoore@gmail.com?subject=${subject}&body=${body}`;
 
-        // Click / Touch anywhere inside reader to open fullscreen (if not already)
-        function triggerTapFullscreen() {
-            if (!document.fullscreenElement) {
-                toggleFullscreen();
-            }
-        }
-
-        // Handle text state and re-render during fullscreen transitions
-        document.addEventListener('fullscreenchange', () => {
-            const fsBtn = document.getElementById('fullscreen-btn');
-            
-            if (document.fullscreenElement) {
-                fsBtn.textContent = 'Exit Fullscreen';
-            } else {
-                fsBtn.textContent = 'Fullscreen';
-            }
-            
-            // Re-render to adapt to new dimension scale
+            modal.classList.remove('hidden');
             setTimeout(() => {
-                if (pdfDoc) renderPage(pageNum);
-            }, 100);
-        });
-
-        // Trigger dynamic resizing
-        let resizeTimeout;
-        window.addEventListener('resize', function() {
-            clearTimeout(resizeTimeout);
-            resizeTimeout = setTimeout(function() {
-                if (pdfDoc) renderPage(pageNum);
-            }, 150);
-        });
-
-        // SweetAlert2 Form & Download flow
-        function handleDownloadRequest() {
-            Swal.fire({
-                title: 'Request Additional Subjects',
-                text: 'आपको संगीत के अलावा और किस विषय का पूरा PDF चाहिए? नीचे लिखें:',
-                input: 'text',
-                inputPlaceholder: 'जैसे: History, Hindi, English...',
-                showCancelButton: true,
-                confirmButtonText: 'Submit & Download',
-                cancelButtonText: 'Direct Download',
-                confirmButtonColor: '#ffffff',
-                cancelButtonColor: '#262626',
-                background: '#121212',
-                color: '#ffffff',
-                customClass: {
-                    popup: 'swal-dark-flat',
-                    confirmButton: 'swal-confirm-btn',
-                    cancelButton: 'swal-cancel-btn'
-                },
-                preConfirm: (value) => {
-                    return value || '';
-                }
-            }).then((result) => {
-                if (result.isConfirmed) {
-                    const requestedSubject = result.value.trim() || 'Not specified';
-                    
-                    const emailTo = 'vipwebff@gmail.com';
-                    const emailSubject = encodeURIComponent('New PDF Request - Class XII');
-                    const emailBody = encodeURIComponent(
-                        `नमस्ते अंशु,\n\nमैंने आपकी वेबसाइट से संगीत (Music) का PDF डाउनलोड कर लिया है।\n\nमुझे इसके अतिरिक्त इस विषय का पूरा PDF भी चाहिए:\n👉 विषय का नाम: ${requestedSubject}\n\nधन्यवाद!`
-                    );
-                    
-                    window.location.href = `mailto:${emailTo}?subject=${emailSubject}&body=${emailBody}`;
-                    
-                    startFileDownload();
-                } else if (result.dismiss === Swal.DismissReason.cancel) {
-                    startFileDownload();
-                }
-            });
+                modal.classList.remove('opacity-0');
+                modal.firstElementChild.classList.remove('scale-95');
+            }, 30);
         }
 
-        function startFileDownload() {
-            const downloadLink = document.createElement('a');
-            downloadLink.href = pdfUrl;
-            downloadLink.download = 'Class_XII_Music_AnshuRajhans.pdf';
-            document.body.appendChild(downloadLink);
-            downloadLink.click();
-            document.body.removeChild(downloadLink);
+        function closePremiumModal() {
+            const modal = document.getElementById('premiumModal');
+            modal.classList.add('opacity-0');
+            modal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => modal.classList.add('hidden'), 200);
         }
+
+        // Open free PDF previewer (Fixed Path: loaded directly from root folder)
+        function openPreviewModal(title, file) {
+            const modal = document.getElementById('previewModal');
+            document.getElementById('previewPdfTitle').innerText = title;
+            document.getElementById('previewIFrame').src = `${file}`;
+            document.getElementById('previewDownloadBtn').href = `${file}`;
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.firstElementChild.classList.remove('scale-95');
+            }, 30);
+        }
+
+        function closePreviewModal() {
+            const modal = document.getElementById('previewModal');
+            modal.classList.add('opacity-0');
+            modal.firstElementChild.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.getElementById('previewIFrame').src = '';
+            }, 200);
+        }
+
+        // Initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            initFilters();
+            renderGrid();
+            lucide.createIcons();
+            
+            // GSAP Intro elements
+            gsap.from("header", { opacity: 0, y: -20, duration: 0.6, ease: "power2.out" });
+            gsap.from("section", { opacity: 0, y: 30, duration: 0.8, stagger: 0.15, ease: "power3.out" });
+        });
     </script>
 </body>
 </html>
